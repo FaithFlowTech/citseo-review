@@ -122,6 +122,7 @@
           bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
         }
         if (wrap) wrap.classList.toggle("has-error", bad);
+        field.setAttribute("aria-invalid", bad ? "true" : "false");
         if (bad) valid = false;
       });
       if (!valid) {
@@ -134,6 +135,7 @@
       field.addEventListener("input", function () {
         var wrap = field.closest(".field");
         if (wrap) wrap.classList.remove("has-error");
+        field.removeAttribute("aria-invalid");
       });
     });
   }
