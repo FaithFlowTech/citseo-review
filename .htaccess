@@ -1,0 +1,70 @@
+# Citseo Consulting — .htaccess
+# ------------------------------------------------------------------
+# LAUNCH-APPLIED: HTTPS + www canonicalisation.
+# Uncomment the two blocks below at go-live once the TLS certificate
+# for citseoconsulting.com is installed and verified. They are left
+# commented during build/staging so local previews are not forced.
+# ------------------------------------------------------------------
+# RewriteEngine On
+# # Force HTTPS
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# # Canonical host: www -> non-www (choose ONE canonical form at launch)
+# RewriteCond %{HTTP_HOST} ^www\.citseoconsulting\.com$ [NC]
+# RewriteRule ^(.*)$ https://citseoconsulting.com/$1 [L,R=301]
+
+RewriteEngine On
+
+# --- Legacy redirect map (exact) ---
+Redirect 301 /power/ /projects/
+Redirect 301 /blog/ /
+Redirect 301 /sample-page/ /
+# NOTE: /projects/ (old reserve page) is replaced by the new index — no rule.
+Redirect 301 /2024/11/16/project-management/ /expertise/project-management/
+Redirect 301 /2024/11/16/construction-management/ /expertise/construction-management/
+Redirect 301 /2024/11/16/environmental-services/ /expertise/environmental-services/
+Redirect 301 /2024/11/16/social-assessment/ /expertise/resettlement-and-livelihood-restoration/
+Redirect 301 /2024/11/16/stakeholder-engagement/ /expertise/community-and-stakeholder-engagement/
+Redirect 301 /2024/11/19/agriculture/ /sectors/agriculture/
+Redirect 301 /2024/11/19/water/ /sectors/water/
+Redirect 301 /2024/11/19/roads/ /sectors/roads/
+Redirect 301 /2024/11/19/power/ /sectors/power/
+Redirect 301 /2024/11/19/government-and-communities/ /sectors/government-and-communities/
+Redirect 301 /services/ /expertise/
+Redirect 301 /portfolio/all/ /projects/
+RewriteRule ^portfolio/[^/]+/?$ /projects/ [R=301,L]
+
+# Pretty directory indexes are native (each page is a folder with index.html)
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  # Enable HSTS only after HTTPS is live at launch:
+  # Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# --- Caching for assets ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 3 months"
+  ExpiresByType image/jpeg "access plus 3 months"
+  ExpiresByType image/webp "access plus 3 months"
+  ExpiresByType image/svg+xml "access plus 3 months"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain
+</IfModule>
+
+# Block direct access to build/config files if ever uploaded
+<FilesMatch "(content\.json|build\.py)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
