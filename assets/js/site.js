@@ -40,6 +40,21 @@
       }
     });
   });
+  /* Dropdowns: keep aria-expanded in sync for desktop hover/focus too
+     (CSS opens the menu visually; the toggle's state must follow) */
+  document.querySelectorAll(".nav-list > li").forEach(function (li) {
+    var btn = li.querySelector("[data-dropdown-toggle]");
+    if (!btn) return;
+    function setExpanded(v) { btn.setAttribute("aria-expanded", v ? "true" : "false"); }
+    li.addEventListener("mouseenter", function () { setExpanded(true); });
+    li.addEventListener("mouseleave", function () {
+      if (!li.querySelector(".dropdown.is-open")) setExpanded(false);
+    });
+    li.addEventListener("focusin", function () { setExpanded(true); });
+    li.addEventListener("focusout", function (e) {
+      if (!li.contains(e.relatedTarget) && !li.querySelector(".dropdown.is-open")) setExpanded(false);
+    });
+  });
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".nav-list > li")) {
       document.querySelectorAll(".dropdown.is-open").forEach(function (m) { m.classList.remove("is-open"); });
@@ -48,6 +63,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       document.querySelectorAll(".dropdown.is-open").forEach(function (m) { m.classList.remove("is-open"); });
+      document.querySelectorAll("[data-dropdown-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
       if (nav) nav.classList.remove("is-open");
       if (toggle) toggle.setAttribute("aria-expanded", "false");
     }
@@ -112,6 +128,16 @@
     var error = form.querySelector("[data-notice-error]");
     if (params.get("sent") === "1" && success) success.hidden = false;
     if (params.get("error") === "1" && error) error.hidden = false;
+
+    // Pre-select the enquiry type from ?type= (e.g. "Request for Proposal"
+    // deep-links on project / expertise / sector pages)
+    var typeSel = form.querySelector('select[name="enquiry_type"]');
+    var wantedType = params.get("type");
+    if (typeSel && wantedType) {
+      for (var i = 0; i < typeSel.options.length; i++) {
+        if (typeSel.options[i].value === wantedType) { typeSel.selectedIndex = i; break; }
+      }
+    }
 
     form.addEventListener("submit", function (e) {
       var valid = true;

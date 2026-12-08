@@ -1,8 +1,13 @@
 /* ============================================================
    Citseo Consulting — Design System
    Palette derived from logo: deep green + near-black on white
-   Typography: Inter (Google Fonts) with system fallbacks
+   Typography: Inter (self-hosted, @font-face below) with system fallbacks
    ============================================================ */
+@font-face{font-family:"Inter";src:url("../fonts/inter-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("../fonts/inter-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 :root{
   --green:#0B6E2E;
   --green-deep:#063D1A;
@@ -69,7 +74,8 @@ p{margin:0 0 1.1em}
 .site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .25s}
 .site-header.is-scrolled{box-shadow:0 4px 24px rgba(16,20,24,.10)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;min-height:var(--header-h);width:min(var(--max),100% - 3rem);margin-inline:auto}
-.logo{display:flex;align-items:center;flex-shrink:0}
+.logo{display:flex;align-items:center;flex-shrink:0;gap:.65rem}
+.logo picture{display:block;line-height:0}
 .logo img{height:48px;width:auto;max-width:220px;object-fit:contain}
 .logo-text{font-weight:800;font-size:1.35rem;letter-spacing:-.03em;color:var(--ink)}
 .logo-text span{color:var(--green)}
@@ -94,6 +100,7 @@ p{margin:0 0 1.1em}
 /* Hero variants */
 .hero{position:relative;overflow:hidden;background:var(--green-deep);color:#fff}
 .hero-media{position:absolute;inset:0}
+.hero-media picture{display:block;width:100%;height:100%}
 .hero-media img{width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,61,26,.88) 0%,rgba(6,61,26,.62) 52%,rgba(16,20,24,.25) 100%)}
 .hero-content{position:relative;z-index:1;padding:clamp(5rem,12vw,9rem) 0 clamp(4rem,9vw,7rem);max-width:760px}
@@ -104,6 +111,7 @@ p{margin:0 0 1.1em}
 .hero--banner h1{font-size:clamp(2.2rem,5vw,3.8rem)}
 .hero-breadcrumb{font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:1rem}
 .hero-breadcrumb a{color:#fff}
+.hero-breadcrumb .crumb-sep{margin:0 .55rem;opacity:.55}
 
 /* Statement */
 .statement{padding:clamp(4rem,8vw,6.5rem) 0}
@@ -115,6 +123,7 @@ p{margin:0 0 1.1em}
 .pillar-row + .pillar-row{border-top:1px solid var(--line)}
 .pillar-row.reverse .pillar-media{order:2}
 .pillar-media{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;background:var(--bg-soft)}
+.pillar-media picture{display:block;width:100%;height:100%}
 .pillar-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .pillar-row:hover .pillar-media img{transform:scale(1.03)}
 .pillar-text h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em}
@@ -140,6 +149,7 @@ p{margin:0 0 1.1em}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;text-decoration:none!important;color:var(--ink)}
 a.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
 .card-media{aspect-ratio:4/3;overflow:hidden;background:var(--bg-soft)}
+.card-media picture{display:block;width:100%;height:100%}
 .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
 a.card:hover .card-media img{transform:scale(1.06)}
 .card-body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
@@ -180,6 +190,7 @@ a.card:hover .card-media img{transform:scale(1.06)}
 /* CTA band */
 .cta-band{background:var(--green-deep);color:#fff;padding:clamp(3.5rem,7vw,5.5rem) 0}
 .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.cta-actions{display:flex;gap:1rem;flex-wrap:wrap}
 .cta-band h2{color:#fff;max-width:640px;margin:0}
 .cta-band p{color:rgba(255,255,255,.85);max-width:620px}
 
